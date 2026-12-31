@@ -1,0 +1,21 @@
+<app-topbar title="Spiel hinzufügen"></app-topbar>
+
+<section class="add-game-page">
+  <p>Gib die Barcode- oder EAN-Nummer des Spiels ein.</p>
+
+  <label for="barcode">Barcode / EAN</label>
+  <div class="barcode-search">
+    <input
+      id="barcode"
+      name="barcode"
+      type="text"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      autocomplete="off"
+      placeholder="z. B. 4002051692308"
+    />
+    <button class="add-button" type="button">Spiel suchen</button>
+  </div>
+
+  <button class="text-button" type="button">Alternativ nach Namen suchen</button>
+</section>

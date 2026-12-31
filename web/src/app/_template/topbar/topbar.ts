@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -7,4 +7,5 @@ import { Component } from '@angular/core';
   templateUrl: './topbar.html',
 })
 export class Topbar {
+  readonly title = input.required<string>()
 }
