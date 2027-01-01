@@ -13,9 +13,36 @@
       pattern="[0-9]*"
       autocomplete="off"
       placeholder="z. B. 4002051692308"
+      [(ngModel)]="barcode"
+      (keydown.enter)="searchByBarcode()"
     />
-    <button class="add-button" type="button">Spiel suchen</button>
+    <button class="add-button" type="button" [disabled]="loading"
+  (click)="searchByBarcode()">{{ loading ? 'Suche läuft …' : 'Spiel suchen' }}</button>
   </div>
 
   <button class="text-button" type="button">Alternativ nach Namen suchen</button>
+
+  @if (error) {
+  <p role="alert">{{ error }}</p>
+}
+
+@if (result; as lookup) {
+  @if (lookup.products.length === 0) {
+    <p>Kein Spiel zu diesem Barcode ({{ searchedBarcode }}) gefunden.</p>
+  } @else {
+    <section aria-live="polite">
+      <h2>Suchergebnis</h2>
+
+      @for (product of lookup.products; track product.ean || product.upc || product.title) {
+        <article>
+          <h3>{{ product.title }}</h3>
+          <p>Barcode: {{ product.ean || product.upc }}</p>
+          @if (product.brand) {
+            <p>Hersteller: {{ product.brand }}</p>
+          }
+        </article>
+      }
+    </section>
+  }
+}
 </section>
