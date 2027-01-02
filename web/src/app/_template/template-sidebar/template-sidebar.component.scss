@@ -1,0 +1,29 @@
+@use './../scss/var' as *;
+
+// ##########################################################
+// ##########################################################
+// ##########################################################
+:host {
+  min-height: 100vh;
+  background: $surface;
+  border-right: 1px solid $border;
+  padding: 1rem 1.5rem;
+}
+
+div#brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5rem;
+
+  img {
+    width: 22rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h6 {
+    margin-top: 0.75rem;
+    color: $text-secondary;
+  }
+}

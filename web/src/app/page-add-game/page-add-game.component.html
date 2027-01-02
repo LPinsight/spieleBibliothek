@@ -1,0 +1,32 @@
+<p>Gib die Barcode- oder EAN-Nummer des Spiels ein</p>
+
+<label for="Barcode">Barcode / EAN</label>
+<input
+  type="text"
+  id="barcode"
+  name="barcode"
+  inputmode="numeric"
+  pattern="[0-9]*"
+  autocomplete="off"
+  placeholder="z.B. 4002051692308"
+  [(ngModel)]="barcode"
+  (keydown.enter)="searchByBarcode()"
+/>
+<button type="button" (click)="searchByBarcode()">Spiel suchen</button>
+
+<!-- TODO: alles darunter ändern! -->
+
+<p *ngIf="error" role="alert">{{ error }}</p>
+
+<section *ngIf="products.length > 0" aria-live="polite">
+  <h2>Suchergebnisse</h2>
+  <article *ngFor="let product of products">
+    <h3>{{ product.title || 'Unbekanntes Spiel' }}</h3>
+    <p *ngIf="product.description">{{ product.description }}</p>
+    <p *ngIf="product.ean || product.upc">EAN / UPC: {{ product.ean || product.upc }}</p>
+  </article>
+</section>
+
+<p *ngIf="hasSearched && !loading && products.length === 0">
+  Kein Spiel zu diesem Barcode gefunden.
+</p>

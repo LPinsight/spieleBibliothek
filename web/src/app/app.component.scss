@@ -1,0 +1,20 @@
+@use './../scss/var' as *;
+
+// ##########################################################
+// ##########################################################
+// ##########################################################
+$content-padding: 1rem;
+
+:host {
+  display: grid;
+  grid-template-columns: 25rem minmax(0, 1fr);
+}
+
+main {
+  padding: $content-padding;
+}
+
+app-template-header {
+  margin: calc(0rem - $content-padding) calc(0rem - $content-padding) $content-padding;
+  padding: 0 $content-padding;
+}

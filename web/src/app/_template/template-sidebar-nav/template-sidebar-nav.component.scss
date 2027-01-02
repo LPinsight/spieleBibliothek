@@ -1,0 +1,30 @@
+@use './../scss/var' as *;
+
+// ##########################################################
+// ##########################################################
+// ##########################################################
+nav {
+  display: grid;
+  gap: 1rem;
+
+  a {
+    display: flex;
+    align-items: center;
+    color: $text-secondary;
+    font-size: 1.4rem;
+    padding: 1.2rem;
+    border-radius: 1rem;
+    color: $text-secondary;
+    transition: all 250ms;
+
+    &.is-active,
+    &:hover {
+      color: $text-primary;
+      background: $primary;
+    }
+
+    mat-icon {
+      padding-right: 3.5rem;
+    }
+  }
+}

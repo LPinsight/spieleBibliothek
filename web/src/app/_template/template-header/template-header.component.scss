@@ -1,0 +1,14 @@
+@use './../../../scss/var' as *;
+
+// ##########################################################
+// ##########################################################
+// ##########################################################
+
+:host {
+  display: flex;
+  height: 7rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid $border;
+}
